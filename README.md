@@ -9,6 +9,7 @@
 <p align="center">
   <a href="#product-trailer">Trailer</a> ·
   <a href="#how-it-works">How It Works</a> ·
+  <a href="#automated-scene-reviewer--refiner">Review &amp; Refine</a> ·
   <a href="#desktop-app-tour">App Tour</a> ·
   <a href="#consistent-artwork">Artwork</a> ·
   <a href="#capabilities">Capabilities</a> ·
@@ -17,7 +18,7 @@
 
 ---
 
-**ReelSmith** is a private, local-first Windows desktop studio designed for long-form visual storytelling. Give it a one-line premise, pick your narrator, length, and art style, and it handles the entire production pipeline locally: planning chapters, locking consistent character designs, illustrating every scene, synthesizing narration on CPU, animating the final 1080p film, and packaging thumbnails alongside vertical Shorts ready for review.
+**ReelSmith** is a private, local-first Windows desktop studio designed for long-form visual storytelling. Give it a one-line premise, pick your narrator, length, and art style, and it handles the entire production pipeline locally: planning chapters, locking consistent character designs, **reviewing and refining every script beat, rendered scene panel, and cover through a built-in editorial and vision quality loop**, synthesizing narration on CPU, animating the final 1080p film, and packaging thumbnails alongside vertical Shorts ready for review.
 
 No cloud subscriptions. No per-minute render bills. Everything stays on your machine until you decide to publish.
 
@@ -42,12 +43,26 @@ The trailer walks through the live ReelSmith desktop studio — composing a prom
 </p>
 
 1. **One-Line Prompt** — Enter a story premise inside the Stories composer and choose duration, narrator voice, speaking pace, art style (*Manhwa* or *Anime*), and optional ambient sound.
-2. **Script & Consistent Cast** — A local language model (via Ollama) plans the title, chapter outline, and fixed character look sheets. Sequels automatically carry established character, world, and plot canon forward.
-3. **Scene Illustration & Visual QA** — Z-Image Turbo draws one cohesive 1344×768 panel per scene. A calibrated vision review pass checks composition, framing, and cast consistency, automatically redrawing weak panels in batches.
+2. **Script, Continuity & Editorial Refiner** — A local language model (via Ollama) plans the title, chapter outline, and fixed character look sheets—carrying canon forward across sequels—while a rolling editorial critic checks continuity and repairs weak beats before drawing begins.
+3. **Scene Illustration & Vision Refiner** — Z-Image Turbo draws one cohesive 1344×768 panel per scene. A multimodal vision reviewer scores every image 0–100 against canonical character portraits and neighboring shots, automatically redrawing defective panels across bounded multi-pass batches.
 4. **Parallel CPU Narration** — Kokoro narrates each scene on the CPU while panels continue rendering on the GPU, saving progress after every completed scene.
 5. **1080p Film & Shorts Package** — FFmpeg animates every panel with gentle pans and zooms, burns timed word-level captions, generates three thumbnail options, and builds vertical Shorts with dedicated full-bleed 9:16 hero covers and ready-to-paste upload copy.
 
 Every stage writes its checkpoint directly to disk. If you stop a run or restart your PC, resuming picks up from the exact scene where it stopped without redoing finished work.
+
+---
+
+## Automated Scene Reviewer & Refiner
+
+<p align="center">
+  <img src="media/scene-review-refiner.png" alt="ReelSmith Automated Scene Reviewer and Refiner" width="100%" />
+</p>
+
+Most AI video tools generate once and ship whatever comes out—leaving broken hands, drifted characters, mismatched eras, or plot contradictions in the final render. ReelSmith runs a two-stage local **Review & Refine** loop before FFmpeg ever assembles the video:
+
+- **Editorial Script & Continuity Refiner** — Maintains a rolling continuity notebook of established canon, character motives, secrets, possessions, and open payoffs across chapters and sequels. A dedicated low-temperature critic flags plot contradictions, premature knowledge, repetitive beats, and stiff read-aloud rhythm, executing surgical **Scene**, **Chapter**, or full **Arc** repairs without losing voice or target duration. It also assigns camera motion, emotional pacing (*urgent / reflective / reveal*), and phonetic pronunciations for difficult names.
+- **Multimodal Vision Scene Reviewer & Panel Refiner** — Compares every drawn 1344×768 panel side-by-side against labelled canonical character portraits and neighboring shots on a 0–100 scale with a strict **70+ acceptance gate**. Any panel with mangled anatomy, cloned or missing cast, anachronisms, stray text or watermarks, or stale framing triggers a concrete positive redraw instruction across up to **3 passes**, committing passing redraws per batch so progress is never lost.
+- **Thumbnail & Cover Quality Gate** — Independently scores all three thumbnail candidates on **title pairing**, **emotional hook**, and **phone-size readability**, redesigning weak covers automatically before packaging.
 
 ---
 
@@ -109,6 +124,7 @@ All artwork above was rendered locally on consumer hardware using ReelSmith's **
 
 | Capability | What It Delivers |
 | --- | --- |
+| **Automated Scene Reviewer & Refiner** | Two-stage local QA loop combining an editorial continuity/rewrite critic with a 70/100 multimodal vision reviewer that redraws defective panels and covers across bounded passes. |
 | **100% Local-First Engine** | Runs story planning, panel illustration, narration, and video assembly locally with Ollama, Z-Image Turbo, Kokoro TTS, and FFmpeg. |
 | **Consistent Cast & Sequels** | Fixed character descriptions, anti-cloning staging rules, and canon carryover across multi-part stories. |
 | **Multi-Format Release Package** | Outputs a 1920×1080 film, 3 selectable thumbnail candidates, timed captions, chapters, and standalone 62–80s vertical Shorts. |
