@@ -61,7 +61,7 @@ Every stage writes its checkpoint directly to disk. If you stop a run or restart
 Most AI video tools generate once and ship whatever comes out—leaving broken hands, drifted characters, mismatched eras, or plot contradictions in the final render. ReelSmith runs a two-stage local **Review & Refine** loop before FFmpeg ever assembles the video:
 
 - **Editorial Script & Continuity Refiner** — Maintains a rolling continuity notebook of established canon, character motives, secrets, possessions, and open payoffs across chapters and sequels. A dedicated low-temperature critic flags plot contradictions, premature knowledge, repetitive beats, and stiff read-aloud rhythm, executing surgical **Scene**, **Chapter**, or full **Arc** repairs without losing voice or target duration. It also assigns camera motion, emotional pacing (*urgent / reflective / reveal*), and phonetic pronunciations for difficult names.
-- **Multimodal Vision Scene Reviewer & Panel Refiner** — Compares every drawn 1344×768 panel side-by-side against labelled canonical character portraits and neighboring shots on a 0–100 scale with a strict **70+ acceptance gate**. Any panel with mangled anatomy, cloned or missing cast, anachronisms, stray text or watermarks, or stale framing triggers a concrete positive redraw instruction across up to **3 passes**, committing passing redraws per batch so progress is never lost.
+- **Multimodal Vision Scene Reviewer & Panel Refiner** — Compares every drawn 1344×768 panel side-by-side against labelled canonical character portraits and neighboring shots on a 0–100 scale with a strict **70+ acceptance gate**. Scene prompts keep artwork text-free (no AI-rendered speech bubbles or gibberish signage) and reinforce era/setting grounding to avoid modern drift. Any panel with mangled anatomy, cloned or missing cast, anachronisms, stray text or watermarks, or stale framing triggers up to **5 redraw attempts**, keeping the highest-scoring image across the original and every redraw and flagging unresolved shots for inspection instead of halting the story.
 - **Thumbnail & Cover Quality Gate** — Independently scores all three thumbnail candidates on **title pairing**, **emotional hook**, and **phone-size readability**, redesigning weak covers automatically before packaging.
 
 ---
@@ -90,7 +90,7 @@ Open any finished story to watch the assembled 1080p video, compare and switch b
   <img src="media/screen-queue.png" alt="ReelSmith Queue and Story Ideas screen" width="100%" />
 </p>
 
-Queue multiple prompts to render sequentially overnight, tweak per-story options in place, or launch a new draft directly from locally generated story premises.
+The unified queue ledger shows waiting count and total runtime at a glance, opens an inline **Add stories** drawer for multi-line batch prompts or multi-select saved ideas, pins live **Now making** progress when a queue run is active, and lets you reorder, edit, clear waiting items, or remove any story with one-click **Undo**.
 
 ### Live Runs & Checkpointed Logs
 
@@ -137,6 +137,8 @@ All artwork above was rendered locally on consumer hardware using ReelSmith's **
 
 ## Recent Highlights
 
+- **v0.27.0** — Unified story queue ledger with live active progress, inline batch prompts and saved ideas drawer, reorder/edit/remove with Undo, and cleaner editorial quote grounding.
+- **v0.26.0** — Text-free story panels (no stray AI speech bubbles) and up to 5 keep-best redraw attempts during visual review so stories finish cleanly.
 - **v0.25.0** — Slim live-only sidebar run strip that opens straight into Runs, distinct platform copy buttons for Shorts, and clean 3:4 cover fitting.
 - **v0.23.0** — Dedicated full-bleed 9:16 hero covers with unique curiosity hooks for standalone Shorts.
 - **v0.22.0** — Default 62–80 second standalone Shorts formatted for both YouTube Shorts and long-form vertical platforms.
